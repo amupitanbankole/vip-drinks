@@ -1,4 +1,4 @@
-const VIP_PRODUCTS = [
+var VIP_PRODUCTS = [
   {name:"Jameson Original 70cl",category:"Whisky",carton:"6",price:125000,image:"https://fountainhallwines.co.uk/cdn/shop/products/Jameson-Irish-Whiskey-70cl-Irish-Whiskey.jpg?v=1759924948"},
   {name:"Jameson Black Barrel 70cl",category:"Whisky",carton:"6",price:220000,image:"https://www.tennentsdirect.com/media/catalog/product/j/a/jameson-black-barrel-70cl.jpg"},
   {name:"Olmeca Blanco 75cl",category:"Tequila",carton:"6",price:160000,image:"https://res.cloudinary.com/dyc0ieeyu/image/upload/c_fit%2Cf_auto/v1/products/olmeca-silver.jpg"},
@@ -184,4 +184,23 @@ function renderProducts() {
 
 productSearch?.addEventListener("input", renderProducts);
 categoryFilter?.addEventListener("change", renderProducts);
-renderProducts();
+
+// Prefer the live published catalogue from Supabase; retain the bundled catalogue as fallback.
+async function loadLiveVipProducts() {
+  const config = window.VIP_SUPABASE_CONFIG;
+  if (!config?.url || !config?.anonKey || !window.supabase) { renderProducts(); return; }
+  try {
+    const client = window.supabase.createClient(config.url, config.anonKey);
+    const { data, error } = await client.from("products")
+      .select("name,category,carton_quantity,carton_price,description,image_url,source_note,verify_price")
+      .eq("is_published", true).order("sort_order").order("name");
+    if (error) throw error;
+    if (Array.isArray(data) && data.length) {
+      VIP_PRODUCTS = data.map(p => ({name:p.name,category:p.category,carton:p.carton_quantity,price:Number(p.carton_price),image:p.image_url||"",description:p.description||"",sourceNote:p.source_note||"",verify:!!p.verify_price}));
+    } else if (Array.isArray(data)) VIP_PRODUCTS = [];
+  } catch (error) {
+    console.warn("VIP Drinks live catalogue unavailable; using bundled catalogue.", error.message);
+  }
+  renderProducts();
+}
+loadLiveVipProducts();
