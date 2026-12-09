@@ -171,11 +171,11 @@ function renderProducts() {
     return;
   }
   productGrid.innerHTML = matches.map((product) => {
-    const message = encodeURIComponent(`Hello VIP Drinks, please confirm availability and your current price for ${product.name} (carton of ${product.carton}). The Page 1 listed per-bottle price is ${naira.format(product.price)}. Carton packaging: ${product.carton} bottles.`);
+    const message = encodeURIComponent(`Hello VIP Drinks, please confirm availability and your current price for ${product.name} (carton of ${product.carton}). The Page 1 listed per-carton price is ${naira.format(product.price)}. Carton packaging: ${product.carton} bottles.`);
     const note = product.verify ? '<span class="product-warning">Please verify amount in source list</span>' : (product.sourceNote ? `<span class="product-warning">${product.sourceNote}</span>` : "");
     return `<article class="product-card">
       <div class="product-image-wrap">${product.image ? `<img class="product-image" src="${product.image}" alt="${product.name} bottle" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : ""}<div class="product-image-placeholder" ${product.image ? "hidden" : ""}><span>${product.name.split(/\s+/).map(word=>word[0]).slice(0,2).join("").toUpperCase()}</span><small>Product photo coming soon</small></div><span class="product-carton">CARTON OF ${product.carton}</span></div>
-      <div class="product-card-details"><span class="product-category">${product.category}</span><h3>${product.name}</h3><p class="product-description">${describeProduct(product)}</p><p class="product-price-label">PRICE PER BOTTLE</p><p class="product-price">${naira.format(product.price)} <small>/ bottle</small></p></div>
+      <div class="product-card-details"><span class="product-category">${product.category}</span><h3>${product.name}</h3><p class="product-description">${describeProduct(product)}</p><p class="product-price-label">PRICE PER CARTON</p><p class="product-price">${naira.format(product.price)} <small>/ carton</small></p></div>
       ${note}
       <a class="product-enquire" href="https://wa.me/2347019100197?text=${message}" target="_blank" rel="noopener">Enquire on WhatsApp <span>↗</span></a>
     </article>`;
