@@ -26,6 +26,9 @@ create table if not exists public.products (
 );
 alter table public.products enable row level security;
 
+-- Product names are used as the safe one-time import upsert key.
+create unique index if not exists products_name_unique on public.products (name);
+
 create or replace function public.is_vip_admin()
 returns boolean language sql stable security definer
 set search_path = public
