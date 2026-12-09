@@ -70,6 +70,7 @@ const naira = new Intl.NumberFormat("en-NG", {style:"currency",currency:"NGN",ma
 
 
 function describeProduct(product) {
+  if (product.description) return product.description;
   const n = product.name.toLowerCase();
   if (n.includes("jameson")) return n.includes("black barrel")
     ? "A richer Irish whiskey expression, suited to sipping or serving in classic whiskey cocktails."
