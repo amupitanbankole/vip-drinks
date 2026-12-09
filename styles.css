@@ -21,3 +21,16 @@
 .catalogue-empty{grid-column:1/-1;background:#fff;padding:28px;color:#716c63;font-size:13px}
 @media(max-width:850px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalogue-controls{grid-template-columns:1fr 200px}}
 @media(max-width:520px){.catalogue-tools{padding:17px}.catalogue-controls{grid-template-columns:1fr}.product-grid{grid-template-columns:1fr 1fr;gap:9px}.product-card{padding:14px;min-height:215px}.product-card h3{font-size:16px;margin:15px 0 10px}.product-price{font-size:19px}.product-carton{font-size:8px}.product-category{font-size:8px}.product-enquire{font-size:9px}}
+
+/* Product catalogue bottle photography and unit pricing */
+.product-card{padding:0;overflow:hidden;min-height:0}
+.product-image-wrap{height:190px;position:relative;background:#f7f5f0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-image{width:100%;height:100%;object-fit:contain;padding:12px;display:block}
+.product-image-wrap .product-carton{position:absolute;right:10px;bottom:10px;background:#111;color:#f1d69a;padding:7px 9px;font-size:9px;letter-spacing:.8px}
+.product-card-details{padding:17px 19px 18px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.product-card-details h3{margin:12px 0 11px}
+.product-price-label{margin-top:4px}
+.product-price small{font:500 11px var(--sans);color:#777168}
+.product-image-source{font-size:9px;color:#8b6b35;text-decoration:underline;margin:0 0 12px}
+.product-enquire{width:100%;margin-top:auto}
+@media(max-width:520px){.product-image-wrap{height:150px}.product-card-details{padding:13px}.product-image{padding:8px}}
