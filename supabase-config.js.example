@@ -1,0 +1,6 @@
+// Copy this file to supabase-config.js and fill in your Supabase project values.
+// Use the project's anon/public key only. NEVER put a service_role key in this website.
+window.VIP_SUPABASE_CONFIG = {
+  url: "https://YOUR_PROJECT_REF.supabase.co",
+  anonKey: "YOUR_SUPABASE_ANON_PUBLIC_KEY"
+};
