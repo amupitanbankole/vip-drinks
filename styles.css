@@ -34,3 +34,9 @@
 .product-image-source{font-size:9px;color:#8b6b35;text-decoration:underline;margin:0 0 12px}
 .product-enquire{width:100%;margin-top:auto}
 @media(max-width:520px){.product-image-wrap{height:150px}.product-card-details{padding:13px}.product-image{padding:8px}}
+
+/* Product descriptions */
+.product-description{color:#aaa39a;font-size:12px;line-height:1.65;margin:0 0 13px;min-height:58px}
+.product-price-label{letter-spacing:1.1px}
+.product-card-details h3{margin-bottom:9px}
+@media(max-width:520px){.product-description{font-size:11px;min-height:0;line-height:1.55}}
